@@ -1,0 +1,14 @@
+pandas>=2.2
+numpy>=2.0
+biopython>=1.84
+scikit-learn>=1.5
+matplotlib>=3.9
+scipy>=1.14
+pyyaml>=6.0
+requests>=2.32
+tqdm>=4.66
+pytest>=8.3
+joblib>=1.4
+jupyter>=1.1
+ipykernel>=6.29
+

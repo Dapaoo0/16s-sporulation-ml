@@ -1,0 +1,26 @@
+project:
+  random_state: 42
+
+paths:
+  raw_dir: data/raw
+  interim_dir: data/interim
+  processed_dir: data/processed
+  results_dir: results
+  figures_dir: figures
+
+sources: {}
+
+sequence:
+  primary_k: 4
+  max_ambiguous_fraction_candidate: 0.05
+
+model:
+  C: 1.0
+  max_iter: 5000
+  class_weight: null
+
+validation:
+  preferred_n_splits: 5
+  minimum_n_splits: 3
+  group_column: genus
+

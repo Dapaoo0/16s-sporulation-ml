@@ -1,0 +1,19 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+.coverage
+htmlcov/
+.DS_Store
+
+# Downloaded and generated biological data
+data/raw/*
+!data/raw/.gitkeep
+data/interim/*
+!data/interim/.gitkeep
+data/processed/*.csv.gz
+data/processed/*.parquet
+data/processed/*.npz
+!data/processed/.gitkeep
+

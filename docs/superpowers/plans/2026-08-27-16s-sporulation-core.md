@@ -23,6 +23,7 @@
 - Do not commit raw or large interim biological data.
 - Do not manually edit generated CSV, JSON, figure, or notebook outputs.
 - Stop and document any failed data, feature, validation, or reproducibility quality gate before continuing.
+- Write all public-facing GitHub content in English, including README text, documentation, notebook narrative, figure labels, citation metadata, and repository description.
 
 ---
 

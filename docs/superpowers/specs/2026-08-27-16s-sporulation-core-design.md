@@ -6,6 +6,8 @@ Build a reproducible bioinformatics and machine-learning portfolio project that 
 
 The core deliverable is a local Git repository ready to publish after review. It must contain executable data and analysis scripts, reusable source modules, automated tests, generated metrics and figures, chronological documentation, and a README populated only with computed results.
 
+All public-facing GitHub content must be written in English, including the README, documentation, notebook narrative, figure labels, citation metadata, and repository description.
+
 ## Scientific Question
 
 Can 16S rRNA sequence composition predict bacterial sporulation capability, and how much does estimated performance change when bacterial genera are kept separate between training and validation data?
