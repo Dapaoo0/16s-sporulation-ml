@@ -22,6 +22,7 @@ INVALID_TAXON_TERMS = (
     "unknown",
     "metagenome",
     "candidate division",
+    " group",
 )
 
 
@@ -32,9 +33,20 @@ def extract_genus(taxonomy_path: str | None) -> str | None:
     parts = [part.strip() for part in taxonomy_path.split(";") if part.strip()]
     if len(parts) < 4 or parts[0] != "Bacteria":
         return None
-    candidate = parts[-1]
+    family_positions = [
+        index for index, part in enumerate(parts) if part.lower().endswith("aceae")
+    ]
+    if family_positions:
+        family_index = family_positions[-1]
+        if family_index + 1 >= len(parts):
+            return None
+        candidate = parts[family_index + 1]
+    else:
+        candidate = parts[-1]
     lowered = candidate.lower()
     if any(term in lowered for term in INVALID_TAXON_TERMS):
+        return None
+    if "/" in candidate:
         return None
     if lowered.endswith("ales") or lowered.endswith("aceae"):
         return None
@@ -68,4 +80,3 @@ def load_taxonomy_mapping(
     mapping = mapping.sort_values("primaryAccession").reset_index(drop=True)
     mapping["genus"] = mapping["submitted_path"].map(extract_genus)
     return mapping
-

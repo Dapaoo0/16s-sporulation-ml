@@ -1,0 +1,13 @@
+metric,value
+n_samples,37811
+n_positive,9734
+n_negative,28077
+positive_fraction,0.25743831160244374
+n_genera,1618
+median_samples_per_genus,3.0
+largest_genus,Bacillus
+largest_genus_samples,6037
+minimum_sequence_length,311
+median_sequence_length,429.0
+mean_sequence_length,425.4198778133347
+maximum_sequence_length,598

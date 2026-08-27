@@ -18,7 +18,7 @@
   "binary_label_records": 46490,
   "taxonomy_accession_mapped_records": 46490,
   "taxonomy_accession_mapping_rate": 1.0,
-  "genus_resolved_records": 42920,
+  "genus_resolved_records": 42277,
   "taxonomy_mapping_rows": 45895,
   "sequence_length_summary": {
     "minimum": 59,
@@ -54,19 +54,19 @@
   },
   "records_outside_length_range": 101,
   "records_above_ambiguous_threshold": 0,
-  "sequence_qc_records": 42819,
+  "sequence_qc_records": 42176,
   "sequence_length_minimum": 300,
   "sequence_length_maximum": 600,
   "max_ambiguous_fraction": 0.05,
-  "duplicate_groups": 2112,
-  "conflicting_label_groups": 164,
-  "conflicting_genus_groups": 687,
-  "removed_conflicting_records": 2706,
-  "collapsed_duplicate_records": 1921,
-  "final_records": 38192,
-  "final_unique_genera": 1661,
+  "duplicate_groups": 2071,
+  "conflicting_label_groups": 156,
+  "conflicting_genus_groups": 504,
+  "removed_conflicting_records": 2191,
+  "collapsed_duplicate_records": 2174,
+  "final_records": 37811,
+  "final_unique_genera": 1618,
   "final_class_counts": {
-    "0": 28492,
-    "1": 9700
+    "0": 28077,
+    "1": 9734
   }
 }

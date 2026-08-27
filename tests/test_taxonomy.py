@@ -16,6 +16,22 @@ FIXTURE = Path(__file__).parent / "fixtures" / "taxonomy_small.tsv"
             "Bacteria;Firmicutes;Bacilli;Bacillales;Bacillaceae;Bacillus;",
             "Bacillus",
         ),
+        (
+            "Bacteria;Firmicutes;Bacilli;Bacillales;Bacillaceae;Bacillus;"
+            "Bacillus cereus group;",
+            "Bacillus",
+        ),
+        (
+            "Bacteria;Tenericutes;Mollicutes;Acholeplasmatales;"
+            "Acholeplasmataceae;Candidatus Phytoplasma;"
+            "16SrXII (Stolbur group);",
+            "Candidatus Phytoplasma",
+        ),
+        (
+            "Bacteria;Proteobacteria;Alphaproteobacteria;Rhizobiales;"
+            "Rhizobiaceae;Rhizobium/Agrobacterium group;",
+            None,
+        ),
         ("Bacteria;Acidobacteria;environmental samples;", None),
         ("Bacteria;Firmicutes;Clostridia;Clostridiales;", None),
         ("Bacteria;Actinobacteria;Micrococcales;Microbacteriaceae;", None),
@@ -53,4 +69,3 @@ def test_load_taxonomy_mapping_rejects_conflicting_required_accession(tmp_path):
 
     with pytest.raises(ValueError, match="conflicting taxonomy"):
         load_taxonomy_mapping(path, required_accessions={"A"})
-

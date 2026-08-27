@@ -49,45 +49,38 @@ def deduplicate_sequences(
     frame: pd.DataFrame,
 ) -> tuple[pd.DataFrame, DuplicateAudit]:
     """Collapse unambiguous exact sequences and remove conflicting groups."""
-    retained_rows = []
-    duplicate_groups = 0
-    label_conflicts = 0
-    genus_conflicts = 0
-    removed_conflicting_records = 0
-    collapsed_records = 0
-
-    for _, group in frame.groupby("sequence_hash", sort=True):
-        ordered = group.sort_values("sequence_id")
-        size = len(ordered)
-        if size > 1:
-            duplicate_groups += 1
-        has_label_conflict = ordered["label"].nunique(dropna=False) > 1
-        has_genus_conflict = ordered["genus"].nunique(dropna=False) > 1
-        if has_label_conflict:
-            label_conflicts += 1
-        if has_genus_conflict:
-            genus_conflicts += 1
-        if has_label_conflict or has_genus_conflict:
-            removed_conflicting_records += size
-            continue
-
-        representative = ordered.iloc[0].copy()
-        representative["n_original_records"] = size
-        representative["original_sequence_ids"] = "|".join(
-            ordered["sequence_id"].astype(str)
-        )
-        retained_rows.append(representative)
-        collapsed_records += size - 1
-
-    clean = pd.DataFrame(retained_rows)
-    if not clean.empty:
-        clean = clean.sort_values("sequence_hash").reset_index(drop=True)
+    stats = frame.groupby("sequence_hash", sort=True).agg(
+        n_records=("sequence_id", "size"),
+        n_labels=("label", lambda values: values.nunique(dropna=False)),
+        n_genera=("genus", lambda values: values.nunique(dropna=False)),
+    )
+    conflicting = stats[(stats["n_labels"] > 1) | (stats["n_genera"] > 1)]
+    good = frame[~frame["sequence_hash"].isin(conflicting.index)].copy()
+    ordered = good.sort_values(["sequence_hash", "sequence_id"])
+    provenance = ordered.groupby("sequence_hash", sort=True).agg(
+        n_original_records=("sequence_id", "size"),
+        original_sequence_ids=(
+            "sequence_id",
+            lambda values: "|".join(values.astype(str)),
+        ),
+    )
+    clean = ordered.drop_duplicates("sequence_hash", keep="first").drop(
+        columns=["n_original_records", "original_sequence_ids"],
+        errors="ignore",
+    )
+    clean = clean.merge(
+        provenance,
+        left_on="sequence_hash",
+        right_index=True,
+        how="left",
+        validate="one_to_one",
+    ).reset_index(drop=True)
     audit = DuplicateAudit(
-        duplicate_groups=duplicate_groups,
-        conflicting_label_groups=label_conflicts,
-        conflicting_genus_groups=genus_conflicts,
-        removed_conflicting_records=removed_conflicting_records,
-        collapsed_records=collapsed_records,
+        duplicate_groups=int((stats["n_records"] > 1).sum()),
+        conflicting_label_groups=int((stats["n_labels"] > 1).sum()),
+        conflicting_genus_groups=int((stats["n_genera"] > 1).sum()),
+        removed_conflicting_records=int(conflicting["n_records"].sum()),
+        collapsed_records=int(len(good) - len(clean)),
     )
     return clean, audit
 

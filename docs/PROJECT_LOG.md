@@ -83,7 +83,7 @@
 ### What I found
 
 - All 46,490 sequence records mapped to an official taxonomy accession.
-- 42,920 records had a high-confidence bacterial genus under the documented
+- 42,277 records had a high-confidence bacterial genus under the documented
   conservative rule.
 - Raw lengths were centered at 429 bases but ranged from 59 to 1,886 bases.
 - Ambiguous symbols were rare and no record exceeded the 0.05 threshold.
@@ -109,3 +109,43 @@
 
 - Summarize class, length, and genus structure and generate the four core EDA
   figures that motivate genus-aware validation.
+
+## 2026-08-28 — Exploratory data analysis
+
+### What I did
+
+- Generated machine-readable dataset and genus summaries.
+- Created and visually inspected class, sequence-length, top-genus, and
+  genus-level sporulation figures.
+- Corrected genus extraction after EDA exposed SILVA species-group components
+  below the genus level, then regenerated all dependent outputs.
+
+### What I found
+
+- The final dataset contains 37,811 sequences, 1,618 genera, and a 25.74%
+  positive-class fraction.
+- `Bacillus` contributes 6,037 sequences; the median genus contributes three.
+- Only 47 genera contain both phenotypes. The remaining 1,571 genera are
+  phenotype-pure in the cleaned data.
+
+### Decisions
+
+- Resolve genus from the component immediately after a `-aceae` family when
+  available, preventing species-group labels from being treated as genera.
+- Exclude slash-combined and group-level taxonomy labels from grouped modeling.
+- Display the 25 largest genera among those with at least ten sequences in the
+  sporulation-rate figure; this is a visualization rule only.
+
+### Outputs
+
+- `data/processed/dataset_summary.csv`
+- `results/genus_summary.csv`
+- `figures/01_class_distribution.png` through
+  `figures/04_sporulation_rate_by_genus.png`
+- `docs/03_EDA.md`
+- Narrative notebooks 01 and 02
+
+### Next step
+
+- Build and validate the deterministic normalized 4-mer matrix and descriptive
+  PCA views.
