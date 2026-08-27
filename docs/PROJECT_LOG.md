@@ -68,3 +68,44 @@
 
 - Parse the observed FASTA header format and implement tested accession and
   sequence-QC functions.
+
+## 2026-08-28 — Taxonomy mapping and sequence cleaning
+
+### What I did
+
+- Parsed all FASTA records with the observed `accession.version.stop` format.
+- Joined accessions to the official SILVA/ENA taxonomy mapping and audited
+  duplicate mapping keys.
+- Applied conservative bacterial-genus resolution, sequence QC, and explicit
+  exact-duplicate policies.
+- Generated the cleaned sequence table and machine-readable audit.
+
+### What I found
+
+- All 46,490 sequence records mapped to an official taxonomy accession.
+- 42,920 records had a high-confidence bacterial genus under the documented
+  conservative rule.
+- Raw lengths were centered at 429 bases but ranged from 59 to 1,886 bases.
+- Ambiguous symbols were rare and no record exceeded the 0.05 threshold.
+- Exact sequences sometimes appeared under conflicting labels or genera, so
+  those complete groups could not be used safely for genus-aware modeling.
+
+### Decisions
+
+- Exclude archaeal and unresolved/non-genus taxonomy paths rather than infer a
+  genus from submitted species text.
+- Retain lengths from 300 through 600 bases, removing 101 clear tail records
+  without consulting phenotype labels.
+- Remove exact-sequence groups with any label or genus conflict; collapse only
+  unambiguous groups while preserving source identifiers.
+
+### Outputs
+
+- `data/processed/clean_sequences.csv.gz` (generated, gitignored)
+- `results/data_audit.json`
+- `docs/02_DATA_CLEANING.md`
+
+### Next step
+
+- Summarize class, length, and genus structure and generate the four core EDA
+  figures that motivate genus-aware validation.

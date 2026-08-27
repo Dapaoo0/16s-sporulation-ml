@@ -1,0 +1,5 @@
+primaryAccession	start	stop	submitted_path	submitted_name	ncbi_taxonid
+AB001777	1	1508	Bacteria;Firmicutes;Bacilli;Bacillales;Bacillaceae;Bacillus;	Bacillus example	1
+AB001777	2	1508	Bacteria;Firmicutes;Bacilli;Bacillales;Bacillaceae;Bacillus;	Bacillus example	1
+ET632854	1	1312	Bacteria;Spirochaetes;Spirochaetales;Spirochaetaceae;Treponema;	Treponema example	2
+

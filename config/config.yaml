@@ -22,6 +22,14 @@ sources:
 sequence:
   primary_k: 4
   max_ambiguous_fraction_candidate: 0.05
+  max_ambiguous_fraction: 0.05
+  min_length: 300
+  max_length: 600
+
+labels:
+  sporulation:
+    "no": 0
+    "yes": 1
 
 model:
   C: 1.0
