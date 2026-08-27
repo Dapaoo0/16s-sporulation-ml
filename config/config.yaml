@@ -8,7 +8,16 @@ paths:
   results_dir: results
   figures_dir: figures
 
-sources: {}
+sources:
+  trait_databases:
+    url: https://erda.ku.dk/archives/f5d4b1d41f74ba3d6f73b212dbb11591/traitDatabases.tar
+    filename: traitDatabases.tar
+  silva_taxonomy_mapping:
+    url: https://erda.ku.dk/archives/f5d4b1d41f74ba3d6f73b212dbb11591/ampliconTraits/taxmap_embl-ebi_ena_ssu_ref_138.txt.gz
+    filename: taxmap_embl-ebi_ena_ssu_ref_138.txt.gz
+  silva_taxonomy_mapping_md5:
+    url: https://erda.ku.dk/archives/f5d4b1d41f74ba3d6f73b212dbb11591/ampliconTraits/taxmap_embl-ebi_ena_ssu_ref_138.txt.gz.md5
+    filename: taxmap_embl-ebi_ena_ssu_ref_138.txt.gz.md5
 
 sequence:
   primary_k: 4
@@ -23,4 +32,3 @@ validation:
   preferred_n_splits: 5
   minimum_n_splits: 3
   group_column: genus
-
