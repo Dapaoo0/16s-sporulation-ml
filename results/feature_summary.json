@@ -1,0 +1,15 @@
+{
+  "n_samples": 37811,
+  "k": 4,
+  "n_features": 256,
+  "feature_order": "lexicographic A,C,G,T",
+  "ambiguous_window_policy": "skip windows containing non-ACGT symbols",
+  "strand_policy": "plus-orientation k-mers from upstream aligned amplicons",
+  "matrix_dtype": "float32",
+  "row_sum_minimum": 0.9999997615814209,
+  "row_sum_maximum": 1.000000238418579,
+  "pca_explained_variance_ratio": [
+    0.144588440656662,
+    0.07448768615722656
+  ]
+}

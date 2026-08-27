@@ -149,3 +149,40 @@
 
 - Build and validate the deterministic normalized 4-mer matrix and descriptive
   PCA views.
+
+## 2026-08-28 — Feature engineering and descriptive PCA
+
+### What I did
+
+- Built normalized frequencies for all 256 possible DNA 4-mers.
+- Verified sample alignment, matrix shape, finite values, and normalized rows.
+- Generated phenotype- and genus-colored PCA views of standardized features.
+
+### What I found
+
+- The reproducible feature matrix contains 37,811 rows and 256 `float32`
+  columns.
+- PC1 and PC2 explain 14.46% and 7.45% of standardized 4-mer variance.
+- Several abundant genera form visually compact clusters, whereas the two
+  phenotype classes retain substantial overlap in the first two components.
+
+### Decisions
+
+- Count the supplied plus orientation without reverse-complement
+  canonicalization because upstream amplicons have a consistent orientation.
+- Skip ambiguous windows and normalize by the remaining valid windows.
+- Treat PCA as descriptive only; do not use the full-data projection for model
+  selection or performance estimation.
+
+### Outputs
+
+- `data/interim/kmer4_features.npz` (generated, gitignored)
+- `results/feature_summary.json`
+- `figures/05_pca_by_phenotype.png`
+- `figures/06_pca_by_genus.png`
+- `docs/04_FEATURE_ENGINEERING.md`
+- Narrative notebook 03
+
+### Next step
+
+- Compare the same fixed classifier under random and genus-aware validation.

@@ -8,6 +8,7 @@ import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+import numpy as np
 import pandas as pd
 
 
@@ -94,4 +95,75 @@ def plot_sporulation_rate_by_genus(
     ax.set_xlabel("Sporulating fraction")
     ax.set_ylabel("Genus")
     ax.set_xlim(0, 1)
+    _save(fig, output)
+
+
+def plot_pca_by_phenotype(
+    coordinates: np.ndarray,
+    labels: np.ndarray,
+    explained_variance: np.ndarray,
+    output: Path,
+) -> None:
+    fig, ax = plt.subplots(figsize=(7.2, 5.5))
+    names = {0: "Non-sporulating", 1: "Sporulating"}
+    for label in (0, 1):
+        mask = labels == label
+        ax.scatter(
+            coordinates[mask, 0],
+            coordinates[mask, 1],
+            s=8,
+            alpha=0.25,
+            color=COLORS[label],
+            label=names[label],
+            rasterized=True,
+        )
+    ax.set_title("PCA of Normalized 4-mer Composition by Phenotype")
+    ax.set_xlabel(f"PC1 ({explained_variance[0]:.1%} variance)")
+    ax.set_ylabel(f"PC2 ({explained_variance[1]:.1%} variance)")
+    ax.legend(frameon=False, markerscale=2)
+    _save(fig, output)
+
+
+def plot_pca_by_genus(
+    coordinates: np.ndarray,
+    genera: np.ndarray,
+    explained_variance: np.ndarray,
+    output: Path,
+    *,
+    top_n: int = 10,
+) -> None:
+    counts = pd.Series(genera).value_counts()
+    top = counts.head(top_n).index.tolist()
+    fig, ax = plt.subplots(figsize=(8.0, 6.2))
+    other = ~np.isin(genera, top)
+    ax.scatter(
+        coordinates[other, 0],
+        coordinates[other, 1],
+        s=7,
+        alpha=0.10,
+        color="#B8B8B8",
+        label="Other genera",
+        rasterized=True,
+    )
+    palette = plt.get_cmap("tab10")
+    for index, genus in enumerate(top):
+        mask = genera == genus
+        ax.scatter(
+            coordinates[mask, 0],
+            coordinates[mask, 1],
+            s=9,
+            alpha=0.35,
+            color=palette(index),
+            label=genus,
+            rasterized=True,
+        )
+    ax.set_title("PCA of Normalized 4-mer Composition by Genus")
+    ax.set_xlabel(f"PC1 ({explained_variance[0]:.1%} variance)")
+    ax.set_ylabel(f"PC2 ({explained_variance[1]:.1%} variance)")
+    ax.legend(
+        frameon=False,
+        bbox_to_anchor=(1.02, 1),
+        loc="upper left",
+        markerscale=2,
+    )
     _save(fig, output)
