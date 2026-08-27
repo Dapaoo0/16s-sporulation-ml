@@ -1,0 +1,36 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it using the metadata below and cite the upstream biological data sources."
+title: "Predicting Bacterial Sporulation from 16S rRNA Sequences"
+type: software
+authors:
+  - family-names: "Gia Bảo"
+    alias: "Dapaoo0"
+version: 1.0.0
+date-released: 2026-08-28
+license: MIT
+keywords:
+  - 16S rRNA
+  - bacterial sporulation
+  - k-mer
+  - logistic regression
+  - genus-aware validation
+references:
+  - type: article
+    title: "Modelling soil prokaryotic traits across environments with the trait sequence database ampliconTraits and the R package MicEnvMod"
+    year: 2024
+    journal: "Ecological Informatics"
+    volume: 83
+    doi: "10.1016/j.ecoinf.2024.102817"
+  - type: article
+    title: "A synthesis of bacterial and archaeal phenotypic trait data"
+    year: 2020
+    journal: "Scientific Data"
+    volume: 7
+    doi: "10.1038/s41597-020-0497-4"
+  - type: article
+    title: "The SILVA ribosomal RNA gene database project: improved data processing and web-based tools"
+    year: 2013
+    journal: "Nucleic Acids Research"
+    volume: 41
+    issue: D1
+    doi: "10.1093/nar/gks1219"

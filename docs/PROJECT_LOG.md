@@ -227,3 +227,42 @@
 
 - Generate the final results narrative, limitations, README, and citation
   metadata directly from saved evidence.
+
+## 2026-08-28 — Public results and repository narrative
+
+### What I did
+
+- Added tested evidence loaders and deterministic Markdown rendering.
+- Generated the public results chapter and README from saved audit and model
+  tables.
+- Documented biological, validation, feature, coverage, and interpretation
+  limitations.
+- Added citation metadata and separated the MIT code license from upstream data
+  terms.
+
+### What I found
+
+- The central ROC-AUC decrease is 0.048 when moving from random to genus-aware
+  five-fold CV.
+- The F1 decrease is larger at 0.189, showing that fixed-threshold behavior is
+  more sensitive to taxonomic separation than rank discrimination.
+
+### Decisions
+
+- Generate numerical README claims from result files and provide a `--check`
+  mode that fails if public text becomes stale.
+- State conclusions narrowly and describe coefficient rankings as predictive
+  associations rather than biological motifs.
+- Keep all public repository content in English.
+
+### Outputs
+
+- `docs/06_RESULTS.md`
+- `docs/07_LIMITATIONS.md`
+- Generated `README.md`
+- `CITATION.cff`
+- Tested reporting module and command
+
+### Next step
+
+- Run release verification and a clean-environment end-to-end reproduction.
