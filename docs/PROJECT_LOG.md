@@ -266,3 +266,46 @@
 ### Next step
 
 - Run release verification and a clean-environment end-to-end reproduction.
+
+## 2026-08-28 — Release verification and clean reproduction
+
+### What I did
+
+- Added a tested release gate for required artifacts, result schemas, finite
+  metrics, grouped-fold integrity, prediction ranges, source hashes, figure
+  readability, notebooks, citation metadata, and generated-report consistency.
+- Installed all declared dependencies into a new temporary Python 3.14 virtual
+  environment outside the repository.
+- Re-ran acquisition, preparation, EDA, features, modeling, reporting, tests,
+  and release verification in pipeline order.
+- Standardized numeric CSV serialization and compared generated table hashes
+  between the development and fresh environments.
+
+### Verification evidence
+
+- `python -m pytest -q`: 61 passed.
+- `python scripts/verify_release.py`: 8 checks passed.
+- The fresh-environment pipeline completed without manual edits.
+- All generated result CSV SHA-256 hashes matched exactly between environments.
+- All nine figures were visually inspected; labels and legends were readable.
+- All five notebooks parsed without error outputs or absolute local paths.
+- `git diff --check` reported no whitespace errors.
+
+### Decisions
+
+- Serialize prediction probabilities to eight decimal places so insignificant
+  numerical differences between compatible scientific-library builds do not
+  create false artifact drift.
+- Keep full-precision calculations in memory and use the rounded files only as
+  auditable exported predictions.
+
+### Outputs
+
+- `scripts/verify_release.py`
+- `tests/test_release_verification.py`
+- Reproducible, cross-environment-stable result tables
+
+### Next step
+
+- Publish the reviewed `master` branch and use an English GitHub repository
+  description.

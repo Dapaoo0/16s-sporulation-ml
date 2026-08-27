@@ -112,7 +112,9 @@ def main() -> None:
         }
     ).sort_values("sample_id")
     holdout_predictions.to_csv(
-        results_dir / "predictions_random_holdout.csv", index=False
+        results_dir / "predictions_random_holdout.csv",
+        index=False,
+        float_format="%.8f",
     )
 
     random_cv = evaluate_cv(
@@ -126,13 +128,19 @@ def main() -> None:
     )
     fold_assignments.to_csv(results_dir / "fold_assignments.csv", index=False)
     random_cv.predictions.to_csv(
-        results_dir / "oof_predictions_random_cv.csv", index=False
+        results_dir / "oof_predictions_random_cv.csv",
+        index=False,
+        float_format="%.8f",
     )
     genus_cv.predictions.to_csv(
-        results_dir / "oof_predictions_group_cv.csv", index=False
+        results_dir / "oof_predictions_group_cv.csv",
+        index=False,
+        float_format="%.8f",
     )
     cv_metrics = pd.concat([random_cv.metrics, genus_cv.metrics], ignore_index=True)
-    cv_metrics.to_csv(results_dir / "cv_metrics.csv", index=False)
+    cv_metrics.to_csv(
+        results_dir / "cv_metrics.csv", index=False, float_format="%.12g"
+    )
 
     majority_probability = np.zeros(len(holdout), dtype=float)
     baseline_metrics = classification_metrics(y[holdout], majority_probability)
@@ -141,7 +149,9 @@ def main() -> None:
         + metric_rows("random_holdout", holdout_metrics)
         + cv_summary_rows(cv_metrics)
     )
-    summary.to_csv(results_dir / "performance_summary.csv", index=False)
+    summary.to_csv(
+        results_dir / "performance_summary.csv", index=False, float_format="%.12g"
+    )
 
     final_model = build_model(**model_args)
     final_model.fit(X, y)
@@ -158,7 +168,9 @@ def main() -> None:
             ),
         }
     ).sort_values("coefficient")
-    coefficients.to_csv(results_dir / "model_coefficients.csv", index=False)
+    coefficients.to_csv(
+        results_dir / "model_coefficients.csv", index=False, float_format="%.10g"
+    )
 
     plot_random_holdout_roc(
         y[holdout],
