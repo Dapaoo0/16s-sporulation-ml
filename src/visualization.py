@@ -10,6 +10,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
+from sklearn.metrics import roc_curve
 
 
 COLORS = {0: "#4C78A8", 1: "#E45756"}
@@ -166,4 +167,85 @@ def plot_pca_by_genus(
         loc="upper left",
         markerscale=2,
     )
+    _save(fig, output)
+
+
+def plot_random_holdout_roc(
+    labels: np.ndarray,
+    probabilities: np.ndarray,
+    roc_auc: float,
+    output: Path,
+) -> None:
+    false_positive_rate, true_positive_rate, _ = roc_curve(labels, probabilities)
+    fig, ax = plt.subplots(figsize=(6.0, 5.2))
+    ax.plot(
+        false_positive_rate,
+        true_positive_rate,
+        color="#4C78A8",
+        linewidth=2.2,
+        label=f"Logistic regression (AUC = {roc_auc:.3f})",
+    )
+    ax.plot([0, 1], [0, 1], color="#777777", linestyle="--", label="Chance")
+    ax.set_title("ROC Curve on the Random 20% Holdout")
+    ax.set_xlabel("False-positive rate")
+    ax.set_ylabel("True-positive rate")
+    ax.set_xlim(0, 1)
+    ax.set_ylim(0, 1.01)
+    ax.legend(frameon=False, loc="lower right")
+    _save(fig, output)
+
+
+def plot_validation_comparison(summary: pd.DataFrame, output: Path) -> None:
+    metrics = ["balanced_accuracy", "f1", "roc_auc", "average_precision"]
+    labels = ["Balanced\naccuracy", "F1", "ROC-AUC", "Average\nprecision"]
+    strategies = [
+        ("random_cv", "Random CV", "#4C78A8"),
+        ("genus_aware_cv", "Genus-aware CV", "#E45756"),
+    ]
+    x = np.arange(len(metrics))
+    width = 0.36
+    fig, ax = plt.subplots(figsize=(8.0, 5.2))
+    for offset, (strategy, name, color) in zip((-0.5, 0.5), strategies):
+        subset = summary[summary["strategy"] == strategy].set_index("metric")
+        means = [subset.loc[metric, "mean"] for metric in metrics]
+        errors = [subset.loc[metric, "sd"] for metric in metrics]
+        bars = ax.bar(
+            x + offset * width,
+            means,
+            width,
+            yerr=errors,
+            capsize=4,
+            color=color,
+            label=name,
+        )
+        ax.bar_label(bars, labels=[f"{value:.3f}" for value in means], padding=5)
+    ax.set_title("Validation Performance Depends on Taxonomic Separation")
+    ax.set_ylabel("Mean fold score")
+    ax.set_xticks(x, labels)
+    ax.set_ylim(0, 1.08)
+    ax.legend(
+        frameon=False,
+        loc="upper center",
+        bbox_to_anchor=(0.5, -0.14),
+        ncol=2,
+    )
+    _save(fig, output)
+
+
+def plot_top_kmer_coefficients(
+    coefficients: pd.DataFrame,
+    output: Path,
+    *,
+    top_each_direction: int = 12,
+) -> None:
+    negative = coefficients.nsmallest(top_each_direction, "coefficient")
+    positive = coefficients.nlargest(top_each_direction, "coefficient")
+    displayed = pd.concat([negative, positive]).sort_values("coefficient")
+    colors = ["#4C78A8" if value < 0 else "#E45756" for value in displayed["coefficient"]]
+    fig, ax = plt.subplots(figsize=(7.2, 7.5))
+    ax.barh(displayed["feature"], displayed["coefficient"], color=colors)
+    ax.axvline(0, color="#555555", linewidth=0.8)
+    ax.set_title("Largest Standardized 4-mer Coefficients")
+    ax.set_xlabel("Logistic-regression coefficient")
+    ax.set_ylabel("4-mer")
     _save(fig, output)

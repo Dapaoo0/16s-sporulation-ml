@@ -186,3 +186,44 @@
 ### Next step
 
 - Compare the same fixed classifier under random and genus-aware validation.
+
+## 2026-08-28 — Model evaluation
+
+### What I did
+
+- Fit a fixed standardized L2 logistic-regression pipeline without tuning.
+- Evaluated a stratified random holdout, random five-fold CV, and genus-aware
+  five-fold CV.
+- Saved fold assignments, out-of-fold probabilities, fold metrics, aggregate
+  summaries, full-data coefficients, and three modeling figures.
+
+### What I found
+
+- Random CV achieved ROC-AUC 0.989 ± 0.002 and F1 0.949 ± 0.003.
+- Genus-aware CV achieved ROC-AUC 0.941 ± 0.025 and F1 0.760 ± 0.055.
+- Five grouped folds were feasible with zero genus overlap and both classes in
+  every training and validation partition.
+- Whole-genus assignment created meaningful fold size and class-prevalence
+  variation, reflected in the grouped fold standard deviations.
+
+### Decisions
+
+- Leave class weights unset because both classes have thousands of samples;
+  report balanced accuracy and ranking metrics alongside ordinary metrics.
+- Keep identical estimator settings for both cross-validation strategies.
+- Fit the full-data model only after evaluation and use it only for descriptive
+  coefficient ranking.
+
+### Outputs
+
+- Fold metrics, predictions, assignments, and performance summary under
+  `results/`
+- `results/model_coefficients.csv`
+- `figures/07_roc_random.png` through `figures/09_top_kmers.png`
+- `docs/05_MODELING.md`
+- Narrative notebooks 04 and 05
+
+### Next step
+
+- Generate the final results narrative, limitations, README, and citation
+  metadata directly from saved evidence.
